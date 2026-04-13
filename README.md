@@ -1,31 +1,112 @@
-# Vanilla JavaScript Lightbox Effect
+# Image Gallery with Lightbox
 
-## Overview
+In this coding exercise, you will build a simple image gallery that allows the user to click on a thumbnail image and view a larger version in a lightbox.
 
-This project demonstrates how to create a simple "lightbox" effect using vanilla JavaScript (no libraries or frameworks). A lightbox effect displays an image in an overlay on top of the page, allowing users to view the image in a full-screen, modal-style format. 
+A **lightbox** is a large image overlay that appears on top of the page when an image is clicked. This is a common feature on portfolio sites, travel pages, photography websites, product pages, and many other kinds of websites.
 
-## Learning Objectives
+This project is a good example of how HTML, CSS, and simple JavaScript can work together:
+- **HTML** creates the page structure
+- **CSS** controls the layout and appearance
+- **JavaScript** adds the click behavior that opens and closes the lightbox
 
-Students will learn how to:
-- Use basic HTML, CSS, and JavaScript to build a web component.
+Even if you're not planning on having a gallery in your final project, this exercise is good practice for combining structure, styling, and interactivity. If your final project *does* include multiple images, this is a feature you may be able to adapt and reuse later.
 
-- Implement an event-driven effect using JavaScript.
-- Manipulate the DOM (Document Object Model) to create and remove elements dynamically.
-- Understand foundational JavaScript concepts, such as functions, variables, and event listeners.
-- Apply Flexbox layout techniques to style content.
+---
 
-By the end of this exercise, students will be able to implement a lightbox effect and gain a deeper understanding of JavaScript methods, events, and DOM manipulation.
+## What You Will Build
 
-## Glossary of Common JavaScript Terms
+In this project, you will create:
 
-- **var**: A keyword used to declare a variable, which stores data that can change.
+- A simple page with a title and short introductory text
+- A gallery of images arranged using **CSS Grid**
+- A hover effect on the images
+- A hidden lightbox overlay
+- JavaScript that:
+  - opens the lightbox when an image is clicked
+  - swaps in the correct larger image
+  - closes the lightbox when the X button is clicked
+  - closes the lightbox when the dark background is clicked
 
-- **function**: A reusable block of code that performs a specific task. In this script, functions are used to create actions, such as closing the lightbox.
-- **event**: An action that happens in the browser, like a click or keypress. JavaScript can listen for these events to trigger certain actions.
-- **querySelectorAll**: A method that selects all elements matching a specific selector (e.g., `.gallery img`) and returns them as a list.
-- **addEventListener**: A method that attaches a function to run when a specified event occurs, such as a click or keypress.
-- **method**: A function that is a property of an object. For example, `addEventListener` is a method of an HTML element that listens for specific events.
-- **parameter**: A variable listed as part of a function’s definition, allowing the function to accept inputs.
-- **array**: A type of variable that can hold multiple values, often listed in square brackets. For example, `querySelectorAll` returns an array-like list of elements matching a selector.
-- **loop**: A way to execute the same block of code multiple times. In this script, `forEach` is used to loop through each image in the `.gallery` section.
-- **object**: A collection of related data and functions. Objects represent "things" with properties (variables) and methods (functions). For example, `document` and HTML elements are objects with properties and methods to interact with.
+---
+
+## Files Included
+
+File :
+
+    lightbox-simple/
+    │
+    ├── index.html
+    ├── lightbox.css
+    ├── lightbox.js
+    ├── reset.css
+    │
+    └── images/
+        ├── smpte.jpg
+        ├── indian.jpg
+        └── bbc.jpg
+
+---
+
+## What to Pay Attention To
+
+As you work through this coding exercise, focus on these ideas:
+
+### In the HTML
+- The gallery images each use the class `.thumbnail`
+- The lightbox already exists in the HTML, but starts hidden
+- The lightbox contains:
+  - a close button
+  - an empty image element that JavaScript will update later
+
+### In the CSS
+- `.gallery` becomes a **grid container**
+- `grid-template-columns: 1fr 1fr 1fr;` creates 3 equal-width columns
+- `gap` adds space between images
+- the thumbnails are styled to look clean and clickable
+- the lightbox uses `position: fixed` to cover the entire screen
+- the lightbox uses Flexbox to center its content
+
+### In the JavaScript
+- `querySelectorAll('.thumbnail')` selects all gallery images
+- `addEventListener('click', ...)` is used to respond to user clicks
+- the `src` and `alt` of the lightbox image are updated dynamically
+- the lightbox is shown and hidden using `style.display`
+
+---
+
+## How It Works (Big Picture)
+
+1. The page loads and the gallery images are visible
+2. The lightbox is hidden (`display: none`)
+3. When a thumbnail is clicked:
+   - JavaScript copies the image source (`src`)
+   - JavaScript copies the alt text
+   - the lightbox is displayed
+4. When the user clicks the X or the dark background:
+   - the lightbox is hidden again
+
+---
+
+## Tips
+
+- **All of the images in your gallery should be the same size**
+  - If they're different dimensions the grid will look uneven
+- Test your page frequently as you work
+
+- If something is not working, check:
+  - spelling of class names and IDs
+  - file paths
+  - missing semicolons or brackets
+
+---
+
+## Optional Ideas
+
+If you want to experiment, you could try:
+
+- Adding more images to the gallery
+- Changing the number of columns
+- Adjusting the hover effect
+- Styling the lightbox differently
+- Adding captions below the images
+
