@@ -2,30 +2,22 @@
    GALLERY SECTION
 ------------------------------------ */
 .gallery {
-  display: grid; /* Turns this element into a grid container */
-  grid-template-columns: 1fr 1fr 1fr; /* Creates 3 equal-width columns */
-  gap: 1rem; /* Adds space between the grid items */
+   /* Turns this element into a grid container */
+   /* Creates 3 equal-width columns */
+   /* Adds space between the grid items */
 }
 
-/* Thumbnail image styling:
-   - width: 100% makes each image fill its grid column
-   - display: block removes the small gap that images can have by default
-   - border-radius rounds the corners slightly
-   - cursor: pointer visually hints that the image can be clicked
-   - box-shadow adds depth and helps the images stand out
-   - transition makes the hover effect animate smoothly */
 .thumbnail {
-  width: 100%; /* Makes each image fill the full width of its grid column */
-  display: block; /* Removes the small extra space that inline images often have */
+   /* Makes each image fill the full width of its grid column */
+   /* Removes the small extra space that inline images often have */
   border-radius: 8px; /* Rounds the corners slightly */
   cursor: pointer; /* Changes the cursor to a hand to show the image can be clicked */
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); /* Adds a soft shadow to give the image some depth */
-  transition: transform 0.2s ease; /* Makes the hover scale effect animate smoothly */
+   /* Makes the hover scale effect animate smoothly */
 }
 
-/* A small hover effect makes the gallery feel more polished. */
 .thumbnail:hover {
-  transform: scale(1.02); /* Slightly enlarges the image on hover */
+   /* Slightly enlarges the image on hover */
 }
 
 /* ------------------------------------
@@ -35,7 +27,7 @@
   It starts hidden with display: none.
   JavaScript changes it to display: flex when needed. */
 .lightbox {
-  display: none; /* Hidden by default until JavaScript shows it */
+   /* Hidden by default until JavaScript shows it */
   position: fixed; /* Stays in place and covers the whole browser window */
   top: 0; /* Starts at the top edge of the screen */
   left: 0; /* Starts at the left edge of the screen */
